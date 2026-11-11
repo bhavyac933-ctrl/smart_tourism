@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Local Tourism</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+    <h1>Smart Local Tourism</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Homestays</a>
+        <a href="#">Local Guides</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Explore Local Places, Discover New Experiences</h2>
+    <p>Discover beautiful destinations, homestays and local experiences.</p>
+    
+</section>
+
+<section class="about">
+    <h2>Welcome to Smart Local Tourism</h2><form action="/search" method="GET">
+
+    <input
+        type="text"
+        name="destination"
+        placeholder="Where do you want to travel?"
+        required
+    >
+
+    <button type="submit">Explore Now</button>
+
+</form>
+    <p>Connect with local businesses, explore destinations
+    and enjoy unforgettable travel experiences.</p>
+</section>
+
+<footer>
+    <p>© 2026 Smart Local Tourism Business Portal</p>
+</footer>
+</body>
+</html>
