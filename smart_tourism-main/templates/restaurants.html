@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurants | Smart Tourism</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7ed;
+            color: #333;
+        }
+
+        header {
+            background: #c75b25;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #c75b25;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .restaurant-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .restaurant-card h2 {
+            color: #c75b25;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #c75b25;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Restaurants & Food</h1>
+    <p>Discover delicious food and restaurants at your destination</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <form action="/restaurants" method="GET">
+
+            <input
+                type="text"
+                name="destination"
+                placeholder="Enter destination"
+                value="{{ destination }}"
+            >
+
+            <button type="submit">Search Restaurants</button>
+
+        </form>
+    </div>
+
+    {% if restaurants %}
+
+        {% for restaurant in restaurants %}
+
+            <div class="restaurant-card">
+
+                <h2>{{ restaurant.name }}</h2>
+
+                <p>
+                    <strong>Destination:</strong>
+                    {{ restaurant.destination }}
+                </p>
+
+                <p>
+                    <strong>Cuisine:</strong>
+                    {{ restaurant.cuisine }}
+                </p>
+
+                <p>
+                    <strong>Contact:</strong>
+                    {{ restaurant.contact }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No restaurants found.</h3>
+            <p>Try searching another destination.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

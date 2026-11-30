@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tourist Dashboard | Smart Tourism</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f2;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome {
+            padding: 35px;
+            text-align: center;
+        }
+
+        .welcome h1 {
+            color: #176b45;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .card h2 {
+            color: #176b45;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #176b45;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #e65c4f;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌿 Smart Local Tourism</h2>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<section class="welcome">
+    <h1>Welcome, {{ session['user_name'] }}!</h1>
+    <p>Explore beautiful destinations and discover local experiences.</p>
+</section>
+
+<section class="cards">
+
+    <div class="card">
+        <h2>🌍 Destinations</h2>
+        <p>Discover beautiful places.</p>
+        <a href="#">Explore</a>
+    </div>
+
+    <div class="card">
+        <h2>🏡 Homestays</h2>
+        <p>Find comfortable local stays.</p>
+        <a href="{{ url_for('homestays') }}">Homestays</a>
+    </div>
+
+    <div class="card">
+        <h2>🧭 Local Guides</h2>
+        <p>Find experienced local guides.</p>
+        <a href="{{ url_for('local_guides') }}">Explore</a>
+    </div>
+
+    <div class="card">
+        <h2>🍽️ Restaurants</h2>
+        <p>Discover local food.</p>
+        <a href="{{ url_for('restaurants') }}">Explore</a>
+    </div>
+
+    <div class="card">
+        <h2>🎭 Cultural Experiences</h2>
+        <p>Explore local traditions.</p>
+        <a href="#">Explore</a>
+    </div>
+
+    <div class="card">
+        <h2>📅 My Bookings</h2>
+        <p>View your bookings.</p>
+        <a href="#">View</a>
+    </div>
+
+</section>
+
+</body>
+</html>

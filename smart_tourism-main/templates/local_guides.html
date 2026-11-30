@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Local Guides | Smart Tourism</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f2;
+            color: #333;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .guide-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .guide-card h2 {
+            color: #176b45;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #176b45;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Local Tour Guides</h1>
+    <p>Discover experienced guides for your journey</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <form action="/local-guides" method="GET">
+            <input
+                type="text"
+                name="destination"
+                placeholder="Enter destination"
+                value="{{ destination }}"
+            >
+
+            <button type="submit">Search Guides</button>
+        </form>
+    </div>
+
+    {% if guides %}
+
+        {% for guide in guides %}
+
+            <div class="guide-card">
+
+                <h2>{{ guide.name }}</h2>
+
+                <p>
+                    <strong>Destination:</strong>
+                    {{ guide.destination }}
+                </p>
+
+                <p>
+                    <strong>Contact:</strong>
+                    {{ guide.contact }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No local guides found.</h3>
+            <p>Try searching another destination.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

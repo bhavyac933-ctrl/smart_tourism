@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Homestays | Smart Tourism</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Explore Homestays</h1>
+    <p>Find a comfortable place to stay at your destination.</p>
+
+    <form action="/homestays" method="GET">
+        <input type="text" name="destination"
+               placeholder="Enter destination"
+               value="{{ destination }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="places-container">
+        {% for stay in homestays %}
+        <div class="place-card">
+            {% if stay.image_url %}
+            <img src="{{ stay.image_url }}" alt="{{ stay.name }}"
+                 style="width:100%; max-height:200px; object-fit:cover;">
+            {% endif %}
+
+            <h3>{{ stay.name }}</h3>
+            <p>Destination: {{ stay.destination }}</p>
+            <p>Address: {{ stay.address }}</p>
+            <p>Price per night: ₹{{ stay.price_per_night }}</p>
+            <p>{{ stay.description }}</p>
+            <p>Contact: {{ stay.contact }}</p>
+        </div>
+        {% else %}
+        <p>No homestays found for this destination.</p>
+        {% endfor %}
+    </div>
+
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

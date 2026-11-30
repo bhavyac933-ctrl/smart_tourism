@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tourist Places | Smart Tourism</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Explore Tourist Places in India</h1>
+
+        <form action="/search" method="GET">
+            <input
+                type="text"
+                name="destination"
+                placeholder="Enter any city in India"
+                value="{{ destination }}"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        {% if destination %}
+            <h2>Popular places in {{ destination }}</h2>
+        {% endif %}
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+        <div class="places-container">
+            {% for place in places %}
+                <div class="place-card">
+                    <h3>{{ place.name }}</h3>
+                    <p>Category: {{ place.category }}</p>
+                    <p>Location: {{ place.address }}</p>
+                    <a href="{{ place.map_url }}" target="_blank">
+                        View on Map
+                    </a>
+                </div>
+            {% else %}
+                {% if destination and not error %}
+                    <p>No tourist places found. Try another city.</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
